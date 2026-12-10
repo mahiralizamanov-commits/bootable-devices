@@ -5,6 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Linux ISO Merkezi</title>
   <style>
+    .troubleshoot-section {
+  max-width: 1100px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+
+.troubleshoot-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+  color: #f8fafc;
+}
+
+.troubleshoot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.troubleshoot-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.troubleshoot-card h3 {
+  font-size: 1rem;
+  color: #fbbf24;
+  margin: 0 0 8px 0;
+}
+
+.troubleshoot-card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.troubleshoot-card code {
+  background: rgba(30, 41, 59, 0.9);
+  color: #38bdf8;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.84rem;
+}
     .fit-tag {
   display: inline-flex;
   align-items: center;
@@ -751,6 +796,23 @@ function scrollToSection(e, id, keyword) {
   <span class="de-badge">GNOME</span>
   <span class="de-badge">COSMIC</span>
 </div>
+    <section class="troubleshoot-section" id="hatalar">
+  <h2>Sık Karşılaşılan Başlangıç Hataları ve Çözümleri</h2>
+  <div class="troubleshoot-grid">
+    <div class="troubleshoot-card">
+      <h3>"No Bootable Device" Hatası</h3>
+      <p>BIOS/UEFI ayarlarından <strong>Secure Boot</strong> seçeneğini devre dışı bırakın ve USB belleği <strong>UEFI</strong> veya <strong>Legacy (CSM)</strong> moduna uygun biçimde yeniden yazdırın.</p>
+    </div>
+    <div class="troubleshoot-card">
+      <h3>Açılışta Siyah Ekran / Donma</h3>
+      <p>GRUB önyükleme menüsünde ilgili satırın üzerindeyken <code>e</code> tuşuna basın, <code>quiet splash</code> ifadesinin yanına <code>nomodeset</code> ekleyip <code>Ctrl + X</code> veya <code>F10</code> ile başlatın.</p>
+    </div>
+    <div class="troubleshoot-card">
+      <h3>Wi-Fi veya Ekran Kartı Görünmüyor</h3>
+      <p>Kurulum sonrası internet bağlantısı sağlayıp paket listesini güncelleyin (<code>sudo apt update</code>) ve dağıtımın ek sürücü (non-free / proprietary drivers) paketlerini kurun.</p>
+    </div>
+  </div>
+</section>
     
     <div class="fit-tag advanced">Kim İçin Uygun? İleri Seviye / Test</div>
     <div class="fit-tag daily">Kim İçin Uygun? Günlük Kullanım</div>
