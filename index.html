@@ -5,6 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Linux ISO Merkezi</title>
   <style>
+    .de-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 14px 0;
+}
+
+.de-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  letter-spacing: 0.02em;
+}
+
+/* Hafif masaüstleri için yeşil vurgu */
+.de-badge.light {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.25);
+}
+
+/* Pentest / Gelişmiş sistemler için mor vurgu */
+.de-badge.sec {
+  background: rgba(168, 85, 247, 0.12);
+  color: #c084fc;
+  border-color: rgba(168, 85, 247, 0.25);
+}
     .site-footer {
   margin-top: 56px;
   padding: 28px 16px 36px;
@@ -676,7 +707,19 @@ function scrollToSection(e, id, keyword) {
       <h3>Boot Menüsü Kısayolları</h3>
       <p>Bilgisayar açılırken USB'den başlatmak için markaya göre boot menüsü tuşunu kullanın: <strong>Lenovo:</strong> F12 / Novo Tuşu, <strong>ASUS:</strong> Esc / F8, <strong>Acer:</strong> F12, <strong>HP:</strong> F9, <strong>Dell:</strong> F12.</p>
     </div>
-
+    
+    <div class="de-badges">
+  <span class="de-badge sec">MATE / XFCE</span>
+  <span class="de-badge sec">Pentest</span>
+</div>
+    <div class="de-badges">
+  <span class="de-badge light">XFCE</span>
+  <span class="de-badge light">LXQt / Hafif</span>
+</div>
+<div class="de-badges">
+  <span class="de-badge">GNOME</span>
+  <span class="de-badge">COSMIC</span>
+</div>
     kullanilabilirlik bilgisi
 <footer id="site-footer" class="site-footer">
   <p>
