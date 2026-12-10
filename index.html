@@ -5,6 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Linux ISO Merkezi</title>
   <style>
+    .fit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+
+.fit-tag.daily {
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.fit-tag.low-ram {
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.fit-tag.advanced {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.28);
+}
     .de-badges {
   display: flex;
   flex-wrap: wrap;
@@ -720,6 +751,11 @@ function scrollToSection(e, id, keyword) {
   <span class="de-badge">GNOME</span>
   <span class="de-badge">COSMIC</span>
 </div>
+    
+    <div class="fit-tag advanced">Kim İçin Uygun? İleri Seviye / Test</div>
+    <div class="fit-tag daily">Kim İçin Uygun? Günlük Kullanım</div>
+    <div class="fit-tag low-ram">Kim İçin Uygun? Düşük RAM'li PC</div>
+    
     kullanilabilirlik bilgisi
 <footer id="site-footer" class="site-footer">
   <p>
