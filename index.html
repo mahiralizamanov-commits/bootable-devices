@@ -6,49 +6,585 @@
   <title>Linux ISO Merkezi</title>
   <style>
     body {
-      position: relative;
-      isolation: isolate;
-      background-color: #020617;
-    }
+  position: relative;
+  isolation: isolate;
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.09;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 200 200'%3E%3Cg fill='%23e2e8f0'%3E%3Cellipse cx='100' cy='116' rx='42' ry='54'/%3E%3Ccircle cx='100' cy='54' r='26'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 160px 160px;
-    }
+body::before,
+body::after {
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::before {
+  opacity: 0.09;
+}
+
+body::after {
+  opacity: 0.12;
+}
+
+header,
+main,
+section,
+footer,
+.card,
+.dl-panel,
+.boot-table-wrap,
+.troubleshoot-section,
+.boot-keys-section {
+  position: relative;
+  z-index: 1;
+}
 
     body::after {
-      content: "";
-      position: fixed;
-      right: 5%;
-      bottom: 8%;
-      width: min(26vw, 240px);
-      height: min(26vw, 240px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.14;
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: contain;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='41' height='41' fill='%23f25022'/%3E%3Crect x='53' y='6' width='41' height='41' fill='%237fba00'/%3E%3Crect x='6' y='53' width='41' height='41' fill='%2300a4ef'/%3E%3Crect x='53' y='53' width='41' height='41' fill='%23ffb900'/%3E%3C/svg%3E");
+  content: "";
+  position: fixed;
+  right: 5%;
+  bottom: 8%;
+  width: min(26vw, 240px);
+  height: min(26vw, 240px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.05;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='41' height='41' fill='%23f25022'/%3E%3Crect x='53' y='6' width='41' height='41' fill='%237fba00'/%3E%3Crect x='6' y='53' width='41' height='41' fill='%2300a4ef'/%3E%3Crect x='53' y='53' width='41' height='41' fill='%23ffb900'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 768px) {
+  body::after {
+    width: 110px;
+    height: 110px;
+    right: 12px;
+    bottom: 16px;
+  }
+}
+
+    body {
+  position: relative;
+  background-color: #020617;
+  body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 200 200'%3E%3Cg fill='%23e2e8f0'%3E%3Cellipse cx='100' cy='116' rx='42' ry='54'/%3E%3Ccircle cx='100' cy='54' r='26'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.08), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-opacity='0.06' stroke-width='2.2'%3E%3Cellipse cx='100' cy='116' rx='46' ry='58'/%3E%3Ccircle cx='100' cy='54' r='28'/%3E%3Cellipse cx='88' cy='48' rx='5' ry='7'/%3E%3Cellipse cx='112' cy='48' rx='5' ry='7'/%3E%3Cpath d='M92 64 Q100 71 108 64'/%3E%3Cpath d='M62 104 Q36 126 52 152'/%3E%3Cpath d='M138 104 Q164 126 148 152'/%3E%3Cpath d='M74 170 L56 184 L86 184 Z'/%3E%3Cpath d='M126 170 L144 184 L114 184 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: center top, right 6% bottom 12%;
+  background-size: 100% 650px, min(42vw, 420px);
+  background-attachment: scroll, fixed;
+}
+
+/* Mobilde fixed arka plan takılmalarını önle */
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll, scroll;
+    background-size: 100% 480px, 220px;
+    background-position: center top, right -20px bottom 24px;
+  }
+}
+
+/* Hareket hassasiyeti olanlar için sabit tut */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    background-attachment: scroll, scroll;
+  }
+}
+
+    /* Buton parlama (shimmer) efekti */
+.dl-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.dl-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: none;
+}
+
+.dl-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.9);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
+.dl-btn:hover::after {
+  left: 140%;
+  transition: left 0.6s ease;
+}
+
+.dl-btn:active {
+  transform: scale(0.97);
+}
+
+    /* Yumuşak açılış animasyonu */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kart ve bölümlere otomatik uygula */
+section,
+.card,
+.troubleshoot-card,
+.boot-table-wrap,
+.dl-panel {
+  animation: fadeUp 0.6s ease-out both;
+}
+
+/* Kartların üzerine gelince yükselme + kenarlık parlaması */
+.card,
+.troubleshoot-card,
+.dl-panel {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover,
+.troubleshoot-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.14);
+}
+
+/* Rozet ve buton geçişleri */
+.de-badge,
+.fit-tag,
+.dl-btn {
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.de-badge:hover,
+.fit-tag:hover {
+  transform: scale(1.05);
+}
+
+.dl-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.85);
+}
+
+.dl-btn:active {
+  transform: scale(0.97);
+}
+
+/* Hareket hassasiyeti olanlar için animasyonu kapat */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+    .boot-keys-section {
+  max-width: 1100px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+
+.boot-keys-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  color: #f8fafc;
+}
+
+.boot-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.boot-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.boot-table th,
+.boot-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.boot-table th {
+  color: #38bdf8;
+  font-weight: 600;
+  background: rgba(30, 41, 59, 0.75);
+}
+
+.boot-table td {
+  color: #e2e8f0;
+}
+
+.boot-table tr:last-child td {
+  border-bottom: none;
+}
+
+.boot-table kbd {
+  background: rgba(30, 41, 59, 0.95);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 0.84rem;
+  font-family: monospace;
+}
+
+    .troubleshoot-section {
+  max-width: 1100px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+
+.troubleshoot-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+  color: #f8fafc;
+}
+
+.troubleshoot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.troubleshoot-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.troubleshoot-card h3 {
+  font-size: 1rem;
+  color: #fbbf24;
+  margin: 0 0 8px 0;
+}
+
+.troubleshoot-card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.troubleshoot-card code {
+  background: rgba(30, 41, 59, 0.9);
+  color: #38bdf8;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.84rem;
+}
+    .fit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+
+.fit-tag.daily {
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.fit-tag.low-ram {
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.fit-tag.advanced {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.28);
+}
+    .de-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 14px 0;
+}
+
+.de-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  letter-spacing: 0.02em;
+}
+
+/* Hafif masaüstleri için yeşil vurgu */
+.de-badge.light {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.25);
+}
+
+/* Pentest / Gelişmiş sistemler için mor vurgu */
+.de-badge.sec {
+  background: rgba(168, 85, 247, 0.12);
+  color: #c084fc;
+  border-color: rgba(168, 85, 247, 0.25);
+}
+    .site-footer {
+  margin-top: 56px;
+  padding: 28px 16px 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+.site-footer .footer-feedback {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  opacity: 0.8;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: underline;
+}
+    * {html {
+  scroll-behavior: smooth;
+}
+
+.windows-section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.windows-section h2 {
+  margin-bottom: 8px;
+}
+
+.windows-section > p {
+  margin-bottom: 24px;
+  opacity: 0.85;
+}
+
+.drivers-section {
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.drivers-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.drivers-header h2 {
+  margin: 0;
+}
+
+.drivers-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drivers-subtitle {
+  text-align: center;
+  margin: 10px 0 24px;
+  opacity: 0.85;
+}
+
+.faq-section {
+  max-width: 760px;
+  margin: 48px auto;
+  text-align: left;
+  position: relative;
+  z-index: 5;
+}
+
+.faq-section h3 {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.faq-item {
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.faq-question {
+  cursor: pointer;
+  font-weight: 600;
+  list-style-position: inside;
+  user-select: none;
+}
+
+.faq-answer {
+  margin-top: 10px;
+  margin-bottom: 4px;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #f1f5f9;
+      background: #070b14;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    header,
-    main,
-    section,
-    footer,
-    .card,
-    .dl-panel,
-    .boot-table-wrap,
-    .troubleshoot-section,
-    .boot-keys-section {
+    /* Arka planda oynayan tam ekran animasyon katmanı */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+
+    .container {
       position: relative;
       z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #94a3b8;
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #0284c7;
+      color: #ffffff;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #0369a1;
+    }
+
+    .btn-ubuntu {
+      background: #dd4814;
+    }
+
+    .btn-ubuntu:hover {
+      background: #b8370b;
     }
   </style>
 </head>
@@ -604,4 +1140,3 @@ function scrollToSection(e, id, keyword) {
     üzerinden bildirim bırakabilirsin.
   </p>
 </footer>
-
