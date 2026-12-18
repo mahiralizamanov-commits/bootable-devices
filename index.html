@@ -5,6 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Linux ISO Merkezi</title>
   <style>
+    /* Buton parlama (shimmer) efekti */
+.dl-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.dl-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: none;
+}
+
+.dl-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.9);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
+.dl-btn:hover::after {
+  left: 140%;
+  transition: left 0.6s ease;
+}
+
+.dl-btn:active {
+  transform: scale(0.97);
+}
+
     /* Yumuşak açılış animasyonu */
 @keyframes fadeUp {
   from {
