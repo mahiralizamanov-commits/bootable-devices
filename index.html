@@ -5,6 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Linux ISO Merkezi</title>
   <style>
+    /* Yumuşak açılış animasyonu */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kart ve bölümlere otomatik uygula */
+section,
+.card,
+.troubleshoot-card,
+.boot-table-wrap,
+.dl-panel {
+  animation: fadeUp 0.6s ease-out both;
+}
+
+/* Kartların üzerine gelince yükselme + kenarlık parlaması */
+.card,
+.troubleshoot-card,
+.dl-panel {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover,
+.troubleshoot-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.14);
+}
+
+/* Rozet ve buton geçişleri */
+.de-badge,
+.fit-tag,
+.dl-btn {
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.de-badge:hover,
+.fit-tag:hover {
+  transform: scale(1.05);
+}
+
+.dl-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.85);
+}
+
+.dl-btn:active {
+  transform: scale(0.97);
+}
+
+/* Hareket hassasiyeti olanlar için animasyonu kapat */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
     .boot-keys-section {
   max-width: 1100px;
   margin: 48px auto;
